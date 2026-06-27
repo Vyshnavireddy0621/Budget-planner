@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Planner</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Personal Finance</p>
+          <h1>Budget Planner</h1>
+          <p class="hero-copy">Track your income, control your spending, and understand where your money goes.</p>
+        </div>
+        <div class="hero-badge">Local-first • No setup</div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <h2>Add Transaction</h2>
+          <form id="transactionForm" class="transaction-form">
+            <div class="field-group">
+              <label for="type">Type</label>
+              <select id="type" name="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="category">Category</label>
+              <input id="category" name="category" type="text" placeholder="Example: Salary" required />
+              <datalist id="categories"></datalist>
+            </div>
+
+            <div class="field-group">
+              <label for="amount">Amount</label>
+              <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+            </div>
+
+            <div class="field-group">
+              <label for="description">Description</label>
+              <input id="description" name="description" type="text" placeholder="What was it for?" required />
+            </div>
+
+            <div class="field-group">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+
+            <button class="primary-btn" type="submit">Save Transaction</button>
+          </form>
+        </section>
+
+        <section class="panel summary-panel">
+          <h2>Summary</h2>
+          <div class="summary-grid">
+            <article class="summary-card income">
+              <span>Total Income</span>
+              <strong id="incomeTotal">$0.00</strong>
+            </article>
+            <article class="summary-card expense">
+              <span>Total Expenses</span>
+              <strong id="expenseTotal">$0.00</strong>
+            </article>
+            <article class="summary-card balance">
+              <span>Balance</span>
+              <strong id="balanceTotal">$0.00</strong>
+            </article>
+          </div>
+
+          <div class="meter-card">
+            <div class="meter-head">
+              <h3>Spending Ratio</h3>
+              <span id="ratioLabel">0%</span>
+            </div>
+            <div class="meter-track">
+              <div id="ratioBar" class="meter-bar"></div>
+            </div>
+            <p id="meterHint">Add income to start tracking your budget.</p>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <h2>Category Breakdown</h2>
+          <div id="categoryChart" class="chart-container"></div>
+        </section>
+
+        <section class="panel transactions-panel">
+          <div class="transactions-head">
+            <h2>Transactions</h2>
+            <button id="clearAllBtn" class="secondary-btn" type="button">Clear All</button>
+          </div>
+          <div id="transactionsList" class="transactions-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
